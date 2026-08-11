@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 24 10% 10%;
+    --border: 0 0% 88%;
+    --radius: 1rem;
+    --site-outer: clamp(1.5rem, 12vw, 7.5rem);
+    --site-max: 87.5rem;
+    --site-inset: clamp(0.75rem, 1.1vw, 1.25rem);
+    --header-h: 2.65rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-stretch: normal;
+    letter-spacing: 0.02em;
+  }
+  .font-serif {
+    font-family: var(--font-serif), 'Zilla Slab', Georgia, serif;
+    font-stretch: normal;
+  }
+  h1,
+  h2,
+  h3,
+  p {
+    font-stretch: normal;
+  }
+}
+
+/* Editorial type — Zilla Slab headers */
+.display-hero {
+  font-family: var(--font-serif), 'Zilla Slab', Georgia, serif;
+  font-size: clamp(1.85rem, 4.6cqw, 3.55rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+}
+
+.display-section {
+  font-family: var(--font-serif), 'Zilla Slab', Georgia, serif;
+  font-size: clamp(2.65rem, 6.4cqw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: 0.014em;
+}
+
+.display-card {
+  font-family: var(--font-serif), 'Zilla Slab', Georgia, serif;
+  font-size: clamp(1.65rem, 2.4cqw, 2rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: 0.016em;
+}
+
+.display-sub {
+  font-family: var(--font-serif), Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.site-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #ffffff;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.site-shell-dark {
+  background-color: #050505;
+}
+
+.site-column {
+  position: relative;
+  width: min(var(--site-max), calc(100% - 2 * var(--site-outer)));
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-inline: auto;
+  border-left: 1px solid #e5e5e3;
+  border-right: 1px solid #e5e5e3;
+  background-color: #ffffff;
+  container-type: inline-size;
+  container-name: site;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.site-column-dark {
+  border-left-color: rgba(255, 255, 255, 0.12);
+  border-right-color: rgba(255, 255, 255, 0.12);
+  background-color: #050505;
+}
+
+.site-column::before,
+.site-column::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #e5e5e3;
+  pointer-events: none;
+  z-index: 1100;
+  transition: background-color 0.35s ease;
+}
+
+.site-column-dark::before,
+.site-column-dark::after {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.site-column::before {
+  top: 0;
+}
+
+.site-column::after {
+  bottom: 0;
+}
+
+.site-padding {
+  padding-inline: var(--site-inset);
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --site-outer: 1rem;
+    --site-inset: 1rem;
+    --header-h: 2.85rem;
+  }
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+
+.scroll-reveal-visible {
+  opacity: 1;
+}
+
+.sun-glow {
+  box-shadow:
+    0 0 0 2px rgba(255, 214, 0, 0.35),
+    0 0 10px 3px rgba(255, 200, 0, 0.55),
+    0 0 22px 6px rgba(255, 220, 60, 0.4);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f5f4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(120 113 108 / 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(120 113 108 / 0.55);
+}
