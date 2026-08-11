@@ -77,7 +77,7 @@ export default function MessageRequestModal() {
   }
 
   return (
-    <div className="fixed inset-0 z-[1900] flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[1900] flex items-end justify-center p-0 sm:items-center sm:p-4">
       <button
         type="button"
         className="absolute inset-0 bg-stone-900/45 backdrop-blur-[2px]"
@@ -89,7 +89,7 @@ export default function MessageRequestModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="message-request-title"
-        className="relative z-10 w-full max-w-lg rounded-2xl border border-stone-200 bg-white p-6 shadow-2xl md:p-8"
+        className="relative z-10 max-h-[min(92dvh,40rem)] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-stone-200 bg-white p-5 shadow-2xl sm:rounded-2xl sm:p-6 md:p-8"
       >
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>

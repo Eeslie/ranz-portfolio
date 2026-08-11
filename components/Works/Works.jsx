@@ -5,7 +5,7 @@ import { qaFeaturedProject, webProjects } from '@/data/projects'
 
 export default function Works() {
   return (
-    <section id="works" className="border-b border-stone-200 bg-white pb-16 pt-10 md:pb-24 md:pt-14">
+    <section id="works" className="border-b border-stone-200 bg-white pb-12 pt-8 md:pb-24 md:pt-14">
       <div className="site-padding space-y-4 md:space-y-5">
         <ProjectShowcaseCard project={webProjects.featured} variant="featured" />
 
@@ -15,8 +15,8 @@ export default function Works() {
           ))}
         </div>
 
-        <div className="pt-10 md:pt-14">
-          <h2 className="font-serif text-[clamp(1.75rem,3.5cqw,2.5rem)] tracking-[0.02em] text-stone-900">
+        <div className="pt-8 md:pt-14">
+          <h2 className="font-serif text-[clamp(1.5rem,3.5cqw,2.5rem)] tracking-[0.02em] text-stone-900">
             QA Projects
           </h2>
           <p className="mt-2 max-w-2xl text-[0.98rem] leading-relaxed tracking-[0.02em] text-stone-500 md:text-[1.05rem]">

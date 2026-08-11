@@ -47,19 +47,17 @@ function ServiceIcon({ type }) {
 export default function Services() {
   return (
     <section id="services" className="border-b border-stone-200 bg-white">
-      <div className="site-padding border-b border-stone-200 pb-6 pt-16 md:pb-7 md:pt-[4.5rem]">
-        <h3 className="w-full whitespace-nowrap font-serif text-[clamp(1.7rem,4.2cqw,3rem)] font-normal leading-[1.15] tracking-[0.02em] text-stone-950">
+      <div className="site-padding border-b border-stone-200 pb-5 pt-12 md:pb-7 md:pt-[4.5rem]">
+        <h3 className="w-full max-w-[22ch] text-balance font-serif text-[clamp(1.55rem,4.2cqw,3rem)] font-normal leading-[1.15] tracking-[0.02em] text-stone-950 sm:max-w-none lg:whitespace-nowrap">
           Everything your product needs to be taken seriously
         </h3>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2">
-        {services.map((service, index) => (
+        {services.map((service) => (
           <article
             key={service.id}
-            className={`group flex min-h-[15.5rem] flex-col justify-between gap-10 border-stone-200 px-[var(--site-inset)] py-4 md:min-h-[16.5rem] md:py-5 ${
-              index % 2 === 0 ? 'md:border-r' : ''
-            } ${index < 2 ? 'border-b' : ''} border-b last:border-b-0 md:[&:nth-child(3)]:border-b-0`}
+            className="group flex min-h-[13.5rem] flex-col justify-between gap-8 border-b border-stone-200 px-[var(--site-inset)] py-5 last:border-b-0 md:min-h-[16.5rem] md:gap-10 md:py-5 md:[&:nth-child(odd)]:border-r md:[&:nth-child(n+3)]:border-b-0"
           >
             <div className="transition-transform duration-500 group-hover:-translate-y-1">
               <ServiceIcon type={service.icon} />

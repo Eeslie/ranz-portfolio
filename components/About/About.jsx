@@ -9,17 +9,17 @@ const storyImages = [
   {
     src: '/img/story/chainport.png',
     alt: 'ChainPort by Dcentralab',
-    className: 'left-[2%] top-[0%] z-[1] w-[86%] -rotate-3',
+    className: 'left-[2%] top-[0%] z-[1] w-[82%] -rotate-3 sm:w-[86%]',
   },
   {
     src: '/img/story/ldoll.png',
     alt: 'Living Doll e-commerce',
-    className: 'right-[0%] top-[30%] z-[2] w-[84%] rotate-2',
+    className: 'right-[0%] top-[28%] z-[2] w-[80%] rotate-2 sm:top-[30%] sm:w-[84%]',
   },
   {
     src: '/img/story/varley.png',
     alt: 'Varley',
-    className: 'left-[4%] top-[58%] z-[3] w-[88%] -rotate-1',
+    className: 'left-[4%] top-[54%] z-[3] w-[84%] -rotate-1 sm:top-[56%] sm:w-[88%]',
   },
 ]
 
@@ -56,7 +56,7 @@ export default function About() {
     return (
       <section id="about" className="border-b border-white/10 bg-[#050505] py-14 md:py-20">
         <div className="site-padding mx-auto grid max-w-6xl items-start gap-10 md:grid-cols-2 md:gap-12">
-          <div className="relative mx-auto h-[26rem] w-full max-w-md sm:h-[28rem] md:mx-0 md:h-full md:min-h-[32rem]">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-md sm:aspect-auto sm:h-[36rem] md:mx-0 md:h-full md:min-h-[36rem]">
             {storyImages.map((item) => (
               <button
                 key={item.src}
@@ -74,7 +74,7 @@ export default function About() {
                     sizes="(max-width: 768px) 90vw, 400px"
                   />
                   <span className="pointer-events-none absolute inset-0 bg-black/0 transition group-hover:bg-black/20" />
-                  <span className="pointer-events-none absolute bottom-2 right-2 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium tracking-[0.04em] text-white opacity-0 backdrop-blur-sm transition group-hover:opacity-100">
+                  <span className="pointer-events-none absolute bottom-2 right-2 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium tracking-[0.04em] text-white opacity-100 backdrop-blur-sm transition [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100">
                     View
                   </span>
                 </div>
@@ -100,7 +100,7 @@ export default function About() {
             <div className="mt-10 border-t border-white/15 pt-8">
               <p className="font-serif text-sm italic tracking-[0.04em] text-white/55">Where I stand</p>
               <ul className="mt-4 divide-y divide-white/10">
-                <li className="flex items-start justify-between gap-4 py-4">
+                <li className="flex flex-col gap-1 py-4 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                   <div className="min-w-0">
                     <p className="font-medium text-white">Living Doll E-commerce | Web Developer</p>
                     <p className="mt-1.5 text-sm leading-relaxed text-white/50">
@@ -110,7 +110,7 @@ export default function About() {
                   </div>
                   <span className="shrink-0 text-sm text-white/40">Ongoing</span>
                 </li>
-                <li className="flex items-start justify-between gap-4 py-4">
+                <li className="flex flex-col gap-1 py-4 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                   <div className="min-w-0">
                     <p className="font-medium text-white">
                       QA Testing &amp; Automation — Dcentralab &amp; Varley

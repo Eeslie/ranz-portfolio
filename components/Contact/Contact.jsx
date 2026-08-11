@@ -66,7 +66,7 @@ export default function Contact() {
               <p className="font-serif text-sm italic text-white/55">Chat with me</p>
               <a
                 href="mailto:ranzgsilvestre@gmail.com"
-                className="mt-3 inline-flex items-center gap-3 rounded-full bg-white/10 px-4 py-2.5 text-sm text-white transition hover:bg-white/15"
+                className="mt-3 inline-flex max-w-full items-center gap-3 break-all rounded-full bg-white/10 px-4 py-2.5 text-sm text-white transition hover:bg-white/15"
               >
                 ranzgsilvestre@gmail.com
               </a>
@@ -113,7 +113,7 @@ export default function Contact() {
   return (
     <footer id="contact" className="bg-[#f7f7f5] py-10 md:py-12">
       <div className="site-padding">
-        <h2 className="display-section max-w-none whitespace-nowrap text-[clamp(1.45rem,3.6cqw,2.75rem)] text-stone-900">
+        <h2 className="display-section max-w-none text-balance text-[clamp(1.45rem,3.6cqw,2.75rem)] text-stone-900 lg:whitespace-nowrap">
           Pushing my limits through curiosity
         </h2>
 
@@ -122,7 +122,7 @@ export default function Contact() {
             <p className="text-xs uppercase tracking-[0.14em] text-stone-400">Chat with me</p>
             <a
               href="mailto:ranzgsilvestre@gmail.com"
-              className="mt-1.5 block font-serif text-lg tracking-[0.02em] text-stone-900 underline-offset-4 hover:underline md:text-xl"
+              className="mt-1.5 block break-all font-serif text-lg tracking-[0.02em] text-stone-900 underline-offset-4 hover:underline md:text-xl"
             >
               ranzgsilvestre@gmail.com
             </a>

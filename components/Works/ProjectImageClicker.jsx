@@ -35,7 +35,12 @@ export default function ProjectImageClicker({ images }) {
           priority={index === 0}
         />
         <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-medium tracking-[0.04em] text-white opacity-90 backdrop-blur-sm md:bottom-4 md:right-4 md:text-xs">
-          Click for next · {index + 1}/{images.length}
+          <span className="sm:hidden">
+            Next · {index + 1}/{images.length}
+          </span>
+          <span className="hidden sm:inline">
+            Click for next · {index + 1}/{images.length}
+          </span>
         </span>
       </button>
     </div>

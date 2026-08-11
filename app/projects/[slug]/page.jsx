@@ -32,19 +32,19 @@ function ProjectSections({ sections }) {
             index % 2 === 0 ? 'bg-[#f7f7f5]' : 'bg-white'
           }`}
         >
-          <div className="site-padding py-12 md:py-16">
+          <div className="site-padding py-10 md:py-16">
             <div className="mx-auto max-w-4xl">
-              <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-stone-400">
+              <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-stone-400 sm:text-[13px]">
                 {section.eyebrow ||
                   (index === 0 ? 'Customer experience' : 'Admin operations')}
               </p>
-              <h2 className="mt-3 font-serif text-[clamp(1.75rem,3.5cqw,2.5rem)] tracking-[0.02em] text-stone-900">
+              <h2 className="mt-3 text-balance font-serif text-[clamp(1.5rem,3.5cqw,2.5rem)] tracking-[0.02em] text-stone-900">
                 {section.title}
               </h2>
-              <p className="mt-3 text-[1.02rem] leading-relaxed tracking-[0.02em] text-stone-500 md:text-[1.08rem]">
+              <p className="mt-3 text-[0.98rem] leading-relaxed tracking-[0.02em] text-stone-500 md:text-[1.08rem]">
                 {section.summary}
               </p>
-              <p className="mt-5 text-[1.02rem] leading-[1.7] tracking-[0.02em] text-stone-600 md:text-[1.08rem]">
+              <p className="mt-5 text-[0.98rem] leading-[1.7] tracking-[0.02em] text-stone-600 md:text-[1.08rem]">
                 {section.description}
               </p>
               {section.points?.length ? (
@@ -87,30 +87,35 @@ export default async function ProjectPage({ params }) {
     <div className="site-shell text-stone-900">
       <SiteColumn className="min-h-screen bg-white">
         <header className="sticky top-0 z-[1000] border-b border-[#e5e5e3] bg-white/95 backdrop-blur-md">
-          <div className="flex h-[var(--header-h)] items-center justify-between px-[var(--site-inset)]">
+          <div className="grid h-[var(--header-h)] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-[var(--site-inset)] sm:gap-3">
             <Link
               href="/#works"
-              className="text-sm font-medium tracking-[0.03em] text-stone-500 transition hover:text-stone-900"
+              className="shrink-0 text-sm font-medium tracking-[0.03em] text-stone-500 transition hover:text-stone-900"
             >
-              ← Back to works
+              <span className="sm:hidden">← Works</span>
+              <span className="hidden sm:inline">← Back to works</span>
             </Link>
-            <Link href="/" className="font-semibold tracking-[0.03em] text-stone-900">
-              Ranz Gerard Silvestre
+            <Link
+              href="/"
+              className="min-w-0 justify-self-center truncate px-1 text-center font-semibold tracking-[0.03em] text-stone-900"
+            >
+              <span className="md:hidden">Ranz</span>
+              <span className="hidden md:inline">Ranz Gerard Silvestre</span>
             </Link>
-            <span className="w-[7.5rem]" aria-hidden="true" />
+            <span className="w-14 sm:w-[7.5rem]" aria-hidden="true" />
           </div>
         </header>
 
         <main>
           <section className="border-b border-stone-200">
-            <div className="site-padding py-8 md:py-10">
-              <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-stone-400">
+            <div className="site-padding py-7 md:py-10">
+              <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-stone-400 sm:text-[13px]">
                 {project.category}
               </p>
-              <h1 className="mt-3 max-w-4xl font-serif text-[clamp(2rem,4.5cqw,3.25rem)] leading-[1.12] tracking-[0.02em] text-stone-950">
+              <h1 className="mt-3 max-w-4xl text-balance font-serif text-[clamp(1.75rem,4.5cqw,3.25rem)] leading-[1.15] tracking-[0.02em] text-stone-950">
                 {project.title}
               </h1>
-              <p className="mt-4 max-w-3xl text-[1.05rem] leading-relaxed tracking-[0.02em] text-stone-500 md:text-[1.12rem]">
+              <p className="mt-4 max-w-3xl text-[1rem] leading-relaxed tracking-[0.02em] text-stone-500 md:text-[1.12rem]">
                 {project.overview}
               </p>
               <div className="mt-5 flex flex-wrap gap-2">

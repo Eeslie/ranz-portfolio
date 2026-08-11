@@ -12,10 +12,10 @@ export default function Hero() {
 
       <div className="site-padding relative z-10 mt-auto w-full pb-5 md:pb-6">
         <h1 className="display-hero max-w-none text-stone-950">
-          <span className="block md:whitespace-nowrap">
+          <span className="block xl:whitespace-nowrap">
             Hey! I&apos;m Ranz, a developer who brings
           </span>
-          <span className="block md:whitespace-nowrap">
+          <span className="block xl:whitespace-nowrap">
             trusted clarity into your web experiences.
           </span>
         </h1>

@@ -8,9 +8,10 @@
     --foreground: 24 10% 10%;
     --border: 0 0% 88%;
     --radius: 1rem;
-    --site-outer: clamp(1.5rem, 12vw, 7.5rem);
+    /* Softer tablet gutters so content column stays usable at md */
+    --site-outer: clamp(1rem, 6vw, 7.5rem);
     --site-max: 87.5rem;
-    --site-inset: clamp(0.75rem, 1.1vw, 1.25rem);
+    --site-inset: clamp(0.875rem, 1.4vw, 1.25rem);
     --header-h: 2.65rem;
   }
 }
@@ -40,18 +41,20 @@
 /* Editorial type — Zilla Slab headers */
 .display-hero {
   font-family: var(--font-serif), 'Zilla Slab', Georgia, serif;
-  font-size: clamp(1.85rem, 4.6cqw, 3.55rem);
+  font-size: clamp(1.65rem, 4.6cqw, 3.55rem);
   font-weight: 500;
-  line-height: 1.12;
+  line-height: 1.15;
   letter-spacing: 0.01em;
+  text-wrap: pretty;
 }
 
 .display-section {
   font-family: var(--font-serif), 'Zilla Slab', Georgia, serif;
-  font-size: clamp(2.65rem, 6.4cqw, 4.25rem);
+  font-size: clamp(1.85rem, 5.5cqw, 4.25rem);
   font-weight: 500;
-  line-height: 1.08;
+  line-height: 1.12;
   letter-spacing: 0.014em;
+  text-wrap: pretty;
 }
 
 .display-card {
@@ -112,6 +115,7 @@ body {
 .site-column {
   position: relative;
   width: min(var(--site-max), calc(100% - 2 * var(--site-outer)));
+  min-width: 0;
   min-height: 100vh;
   min-height: 100dvh;
   margin-inline: auto;
@@ -120,6 +124,7 @@ body {
   background-color: #ffffff;
   container-type: inline-size;
   container-name: site;
+  overflow-x: clip;
   transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
@@ -161,9 +166,15 @@ body {
 
 @media (max-width: 40rem) {
   :root {
-    --site-outer: 1rem;
+    --site-outer: 0.75rem;
     --site-inset: 1rem;
-    --header-h: 2.85rem;
+    --header-h: 3rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --site-outer: clamp(1.5rem, 10vw, 7.5rem);
   }
 }
 

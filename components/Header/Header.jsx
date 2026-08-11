@@ -73,13 +73,13 @@ export default function Header() {
       ) : null}
 
       <nav
-        className="relative flex h-[var(--header-h)] w-full items-center justify-between gap-3 px-[var(--site-inset)]"
+        className="relative grid h-[var(--header-h)] w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-[var(--site-inset)] sm:gap-3"
         aria-label="Primary"
       >
         <button
           type="button"
           onClick={openModal}
-          className={`inline-flex shrink-0 items-center gap-2 rounded-full px-2.5 py-1 text-[11px] font-medium leading-none tracking-[0.03em] transition md:text-[12px] ${
+          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-medium leading-none tracking-[0.03em] transition sm:gap-2 sm:px-2.5 md:text-[12px] ${
             isDark
               ? 'border border-[#c9a227]/70 bg-transparent text-[#e8c84a] hover:bg-white/5'
               : 'border border-[#f3e38a] bg-[#ffe566] text-[#2a2a28] shadow-[0_0_14px_rgba(255,210,0,0.3)] hover:bg-[#ffdf40]'
@@ -91,22 +91,24 @@ export default function Header() {
             }`}
             aria-hidden="true"
           />
-          Open to projects
+          <span className="sm:hidden">Open</span>
+          <span className="hidden sm:inline">Open to projects</span>
         </button>
 
         <a
           href={isDark ? '#story' : '#home'}
-          className={`absolute left-1/2 max-w-[46vw] -translate-x-1/2 truncate text-center font-semibold leading-none tracking-[0.03em] sm:max-w-none ${
+          className={`min-w-0 justify-self-center truncate px-1 text-center font-semibold leading-none tracking-[0.03em] ${
             isDark
-              ? 'text-[15px] text-white sm:text-[17px] md:text-[18px]'
-              : 'text-[15px] text-[#1a1a1a] sm:text-[17px] md:text-[18px]'
+              ? 'text-[14px] text-white sm:text-[17px] md:text-[18px]'
+              : 'text-[14px] text-[#1a1a1a] sm:text-[17px] md:text-[18px]'
           }`}
         >
-          Ranz Gerard Silvestre
+          <span className="md:hidden">Ranz</span>
+          <span className="hidden md:inline">Ranz Gerard Silvestre</span>
         </a>
 
         <div
-          className={`inline-flex shrink-0 items-center rounded-full p-0.5 text-[11px] font-medium leading-none tracking-[0.03em] md:text-[12px] ${
+          className={`inline-flex shrink-0 items-center justify-self-end rounded-full p-0.5 text-[11px] font-medium leading-none tracking-[0.03em] md:text-[12px] ${
             isDark
               ? 'border border-white/15 bg-white/10'
               : 'border border-[#e5e5e3] bg-[#f3f3f1]'
@@ -119,7 +121,7 @@ export default function Header() {
             role="tab"
             aria-selected={mode === 'works'}
             onClick={onWorks}
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 transition ${
+            className={`inline-flex items-center gap-1 rounded-full px-2 py-1 transition sm:gap-1.5 sm:px-2.5 ${
               mode === 'works'
                 ? isDark
                   ? 'bg-white text-stone-900 shadow-sm'
@@ -137,7 +139,7 @@ export default function Header() {
             role="tab"
             aria-selected={mode === 'story'}
             onClick={onStory}
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 transition ${
+            className={`inline-flex items-center gap-1 rounded-full px-2 py-1 transition sm:gap-1.5 sm:px-2.5 ${
               mode === 'story'
                 ? isDark
                   ? 'bg-white text-stone-900 shadow-sm'
